@@ -142,5 +142,21 @@
     "thousands_separator": ",",
     "iso_numeric": "",
     "smallest_denomination": 1
+  },
+  "xno": {
+    "priority": 100,
+    "iso_code": "XNO",
+    "name": "Nano",
+    "symbol": "Ӿ",
+    "disambiguate_symbol": "XNO",
+    "alternate_symbols": ["XNO"],
+    "subunit": "Raw",
+    "subunit_to_unit": 1000000000000000000000000000000,
+    "symbol_first": true,
+    "html_entity": "&#x04FE;",
+    "decimal_mark": ".",
+    "thousands_separator": ",",
+    "iso_numeric": "",
+    "smallest_denomination": 1
   }
 }
