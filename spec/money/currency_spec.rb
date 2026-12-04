@@ -309,8 +309,8 @@ RSpec.describe Money::Currency do
     end
 
     it "is thread safe" do
-      ids = []
-      Array.new(2) { Thread.new { ids << described_class.new("USD").object_id } }.each(&:join)
+      threads = Array.new(2) { Thread.new { described_class.new("USD").object_id } }
+      ids = threads.map(&:value)
       expect(ids.uniq.length).to eq(1)
     end
   end
