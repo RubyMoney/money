@@ -305,10 +305,9 @@ class Money
     end
 
     def extract_whole_and_decimal_parts
-      fractional = money.fractional.abs
-
       # Round the infinite precision part if needed
-      fractional = fractional.round if rules[:rounded_infinite_precision]
+      rounded = rules[:rounded_infinite_precision] ? money.round : money
+      fractional = rounded.fractional.abs
 
       # Translate subunits into units
       fractional_units = BigDecimal(fractional) / currency.subunit_to_unit
