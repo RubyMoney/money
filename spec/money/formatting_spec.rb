@@ -552,6 +552,12 @@ RSpec.describe "Money formatting" do
         expect(Money.new(BigDecimal("1.7"), "MGA").format(rounded_infinite_precision: true)).to eq "Ar2.0"
       end
 
+      it "uses the rounding mode" do
+        Money.with_rounding_mode(BigDecimal::ROUND_HALF_EVEN) do
+          expect(Money.new(BigDecimal("12.5"), "USD").format(rounded_infinite_precision: true)).to eq "$0.12"
+        end
+      end
+
       it "does not round fractional when set to false" do
         expect(Money.new(BigDecimal("12.1"), "USD").format(rounded_infinite_precision: false)).to eq "$0.121"
         expect(Money.new(BigDecimal("12.5"), "USD").format(rounded_infinite_precision: false)).to eq "$0.125"
