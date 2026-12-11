@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add XNO (Nano) to the non-ISO currencies, with 30 decimal places (1 XNO = 10^30 raw)
 - Fix the symbols for IQD (Iraqi Dinar) and LYD (Libyan Dinar), which had their letters in reverse order: "د.ع" and "د.ل", like BHD in #958
 - Fix `Money#/` on an instance of a `Money` subclass treating a plain `Money` divisor as a number, so it returned a `Money` instead of the documented `Float`
 - Fix `Money::Allocation.generate` converting a Rational with unlimited `to_d` precision. It now uses `Money.conversion_precision`
