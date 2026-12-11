@@ -135,6 +135,11 @@ RSpec.describe "Money formatting" do
       expect(Money.new(10_00, "BHD").format).to eq "د.ب1.000"
     end
 
+    it "writes Arabic dinar symbols starting with dal, like BHD" do
+      expect(Money.new(10_000, "IQD").format).to eq "10.000 د.ع"
+      expect(Money.new(10_000, "LYD").format).to eq "10.000 د.ل"
+    end
+
     context "when :subunit_to_unit is 1" do
       it "does not display a decimal part" do
         expect(Money.new(10_00, "VUV").format).to eq "Vt1,000"
@@ -545,6 +550,12 @@ RSpec.describe "Money formatting" do
         expect(Money.new(BigDecimal("100.1"), "USD").format(rounded_infinite_precision: true)).to eq "$1.00"
         expect(Money.new(BigDecimal("109.5"), "USD").format(rounded_infinite_precision: true)).to eq "$1.10"
         expect(Money.new(BigDecimal("1.7"), "MGA").format(rounded_infinite_precision: true)).to eq "Ar2.0"
+      end
+
+      it "uses the rounding mode" do
+        Money.with_rounding_mode(BigDecimal::ROUND_HALF_EVEN) do
+          expect(Money.new(BigDecimal("12.5"), "USD").format(rounded_infinite_precision: true)).to eq "$0.12"
+        end
       end
 
       it "does not round fractional when set to false" do

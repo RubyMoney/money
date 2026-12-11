@@ -202,7 +202,7 @@ class Money
     #   Money.new(100) / Money.new(10) #=> 10.0
     #
     def /(other)
-      if other.is_a?(self.class)
+      if other.is_a?(Money)
         exchanged = other.exchange_to(currency)
         raise ZeroDivisionError, "divided by Money(0)" if exchanged.zero?
 
@@ -303,11 +303,10 @@ class Money
         val = val.exchange_to(currency)
       end
 
-      if (fractional < 0 && val < 0) || (fractional > 0 && val > 0)
-        modulo(val)
-      else
-        modulo(val) - (val.is_a?(Money) ? val : dup_with(fractional: val))
-      end
+      mod = modulo(val)
+      return mod if mod.zero? || (fractional < 0 && val < 0) || (fractional > 0 && val > 0)
+
+      mod - (val.is_a?(Money) ? val : dup_with(fractional: val))
     end
 
     # Return absolute value of self as a new Money object.
