@@ -9,6 +9,7 @@
 - Fix `Money::Bank::VariableExchange#import_rates` parsing `:json` with `JSON.load`, which instantiates any class named by a `json_class` key; it now uses `JSON.parse`
 - Fix deprecation warning for eql?
 - Fix `Money#remainder` returning the negated divisor instead of zero when the amount is zero or divides evenly with a different sign
+- Fix `Money#format` with `rounded_infinite_precision: true` ignoring `Money.rounding_mode`
 
 ## 7.1.1
 
