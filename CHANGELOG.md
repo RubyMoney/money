@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix symbol for XOF (West African CFA Franc) to "F.CFA" instead of "Fr", with "XOF" as the disambiguate symbol
 - Fix symbol for XPF (CFP Franc) to "F", the one used locally; "₣" (the French franc sign) moves to the alternate symbols
 - Fix the symbols for IQD (Iraqi Dinar) and LYD (Libyan Dinar), which had their letters in reverse order: "د.ع" and "د.ل", like BHD in #958
 - Fix `Money#/` on an instance of a `Money` subclass treating a plain `Money` divisor as a number, so it returned a `Money` instead of the documented `Float`
