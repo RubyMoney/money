@@ -2365,6 +2365,22 @@
     "iso_numeric": "860",
     "smallest_denomination": 100
   },
+  "ved": {
+    "priority": 100,
+    "iso_code": "VED",
+    "name": "Venezuelan Bolívar Digital",
+    "symbol": "Bs",
+    "disambiguate_symbol": "VED",
+    "alternate_symbols": [],
+    "subunit": "Céntimo",
+    "subunit_to_unit": 100,
+    "symbol_first": true,
+    "html_entity": "",
+    "decimal_mark": ",",
+    "thousands_separator": ".",
+    "iso_numeric": "926",
+    "smallest_denomination": 1
+  },
   "ves": {
     "priority": 100,
     "iso_code": "VES",

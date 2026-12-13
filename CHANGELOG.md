@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES
 - Fix symbol for XOF (West African CFA Franc) to "F.CFA" instead of "Fr", with "XOF" as the disambiguate symbol
 - Fix symbol for XPF (CFP Franc) to "F", the one used locally; "₣" (the French franc sign) moves to the alternate symbols
 - Fix the symbols for IQD (Iraqi Dinar) and LYD (Libyan Dinar), which had their letters in reverse order: "د.ع" and "د.ل", like BHD in #958
