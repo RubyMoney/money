@@ -40,8 +40,6 @@ class Money
 
       result = []
       remaining_amount = amount
-      round_to_whole = decimal_cutoff.is_a?(TrueClass)
-      round_to_precision = decimal_cutoff.is_a?(Integer)
 
       parts_sum = parts.sum
 
@@ -50,15 +48,7 @@ class Money
 
         current_split = 0
         if parts_sum > 0
-          current_split = remaining_amount * part / parts_sum
-          current_split =
-            if round_to_whole
-              current_split.truncate
-            elsif round_to_precision
-              current_split.round(decimal_cutoff)
-            else
-              current_split
-            end
+          current_split = split_part(remaining_amount, part, parts_sum, decimal_cutoff)
         end
 
         result.unshift current_split
@@ -68,6 +58,23 @@ class Money
 
       result
     end
+
+    # Computes a single part of the allocation.
+    #
+    # The exact quotient is computed first (so it is never prematurely floored for
+    # integer inputs) and then truncated towards zero or rounded, matching the
+    # documented behaviour where left-over goes to the parts listed first for both
+    # positive and negative amounts.
+    def self.split_part(remaining_amount, part, parts_sum, decimal_cutoff)
+      if decimal_cutoff.is_a?(TrueClass)
+        (remaining_amount * part).quo(parts_sum).truncate
+      elsif decimal_cutoff.is_a?(Integer)
+        (remaining_amount * part).quo(parts_sum).round(decimal_cutoff)
+      else
+        remaining_amount * part / parts_sum
+      end
+    end
+    private_class_method :split_part
 
     # Converts a given number to BigDecimal.
     # This method supports inputs of BigDecimal, Rational, and other numeric types by ensuring they are all returned

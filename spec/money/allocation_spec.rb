@@ -24,6 +24,13 @@ RSpec.describe Money::Allocation do
         expect(described_class.generate(100, 3)).to eq([34, 33, 33])
         expect(described_class.generate(100, 6)).to eq([17, 17, 17, 17, 16, 16])
       end
+
+      it "truncates towards zero so negative amounts mirror positive ones" do
+        expect(described_class.generate(-5, 2)).to eq([-3, -2])
+        expect(described_class.generate(-2, 3)).to eq([-1, -1, 0])
+        expect(described_class.generate(-100, 3)).to eq([-34, -33, -33])
+        expect(described_class.generate(-100, 6)).to eq([-17, -17, -17, -17, -16, -16])
+      end
     end
 
     context "with fractional amounts" do
