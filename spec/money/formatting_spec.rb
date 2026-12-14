@@ -774,6 +774,8 @@ RSpec.describe "Money formatting" do
         expect(Money.new(1999_98, "SEK").format(disambiguate: true)).to eq("1 999,98 SEK")
         expect(Money.new(1999_98, "BCH").format(disambiguate: true)).to eq("0.00199998 ₿CH")
         expect(Money.new(1999_98, "USDC").format(disambiguate: true)).to eq("0.199998 USDC")
+        expect(Money.new(1999_98, "VED").format(disambiguate: true)).to eq("VED1.999,98")
+        expect(Money.new(1999_98, "VES").format(disambiguate: true)).to eq("VES1.999,98")
       end
 
       it "nevers returns an ambiguous format" do
