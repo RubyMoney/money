@@ -13,6 +13,7 @@
 - Fix `Money#remainder` returning the negated divisor instead of zero when the amount is zero or divides evenly with a different sign
 - Fix the `Money#allocate` documentation, which described a round-robin distribution of the left-over pennies; they go to the parts listed first
 - Fix `Money#format` with `rounded_infinite_precision: true` ignoring `Money.rounding_mode`
+- Add the UAE Dirham sign (U+20C3) to the AED alternate symbols
 
 ## 7.1.1
 
