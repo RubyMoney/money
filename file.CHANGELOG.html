@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>
   File: CHANGELOG
-
+  
     &mdash; A Ruby Library for dealing with money and currency conversion.
-
+  
 </title>
 
   <link rel="stylesheet" href="css/style.css" type="text/css">
@@ -37,14 +37,14 @@
     <div id="main" tabindex="-1">
       <div id="header">
         <div id="menu">
-
-    <a href="_index.html">Index</a> &raquo;
+  
+    <a href="_index.html">Index</a> &raquo; 
     <span class="title">File: CHANGELOG</span>
-
+  
 </div>
 
         <div id="search">
-
+  
     <a class="full_list_link" id="class_list_link"
         href="class_list.html">
 
@@ -54,7 +54,7 @@
           <rect x="0" y="20" width="24" height="4" rx="1" ry="1"></rect>
         </svg>
     </a>
-
+  
 </div>
         <div class="clear"></div>
       </div>
@@ -62,6 +62,26 @@
       <div id="content"><div id='filecontents'><h1 id="changelog">Changelog</h1>
 
 <h2 id="unreleased">Unreleased</h2>
+
+<h2 id="7-2-0">7.2.0</h2>
+
+<ul>
+<li>Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES, with &quot;Bs.D&quot; as an alternate symbol</li>
+<li>Add &quot;VES&quot; as the disambiguate symbol for VES (Venezuelan Bolívar Soberano), which shares the &quot;Bs&quot; symbol with VED</li>
+<li>Fix symbol for XOF (West African CFA Franc) to &quot;FCFA&quot; instead of &quot;Fr&quot;, with &quot;XOF&quot; as the disambiguate symbol</li>
+<li>Fix symbol for XAF (Central African CFA Franc) to &quot;FCFA&quot; instead of &quot;CFA&quot;, with &quot;XAF&quot; as the disambiguate symbol, like XOF</li>
+<li>Fix symbol for XPF (CFP Franc) to &quot;F&quot;, the one used locally; &quot;₣&quot; (the French franc sign) moves to the alternate symbols</li>
+<li>Fix the symbols for IQD (Iraqi Dinar) and LYD (Libyan Dinar), which had their letters in reverse order: &quot;د.ع&quot; and &quot;د.ل&quot;, like BHD in #958</li>
+<li>Fix <code>Money#/</code> on an instance of a <code>Money</code> subclass treating a plain <code>Money</code> divisor as a number, so it returned a <code>Money</code> instead of the documented <code>Float</code></li>
+<li>Fix <code>Money::Allocation.generate</code> converting a Rational with unlimited <code>to_d</code> precision. It now uses <code>Money.conversion_precision</code></li>
+<li>Fix <code>Money::Currency.reset!</code> keeping the cached key set, so a currency registered before the reset was still accepted by <code>Money::Currency.new</code> and raised <code>NoMethodError</code> instead of <code>UnknownCurrency</code></li>
+<li>Fix <code>Money::Bank::VariableExchange#import_rates</code> parsing <code>:json</code> with <code>JSON.load</code>, which instantiates any class named by a <code>json_class</code> key; it now uses <code>JSON.parse</code></li>
+<li>Fix deprecation warning for eql?</li>
+<li>Fix <code>Money#remainder</code> returning the negated divisor instead of zero when the amount is zero or divides evenly with a different sign</li>
+<li>Fix the <code>Money#allocate</code> documentation, which described a round-robin distribution of the left-over pennies; they go to the parts listed first</li>
+<li>Fix <code>Money#format</code> with <code>rounded_infinite_precision: true</code> ignoring <code>Money.rounding_mode</code></li>
+<li>Fix <code>Money#allocate</code>/<code>Money::Allocation.generate</code> flooring integer splits instead of truncating towards zero, so negative amounts put the left-over on the last part; negative allocations now mirror positive ones</li>
+</ul>
 
 <h2 id="7-1-1">7.1.1</h2>
 
@@ -1111,9 +1131,9 @@ for more information.</li>
 </div></div>
 
       <div id="footer">
-  Generated on Fri Jul 31 11:56:09 2026 by
+  Generated on Tue Dec 15 15:23:31 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-4.0.5).
+  0.9.47 (ruby-4.0.10).
 </div>
 
     </div>
