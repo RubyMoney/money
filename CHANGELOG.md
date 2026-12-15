@@ -5,6 +5,8 @@
 - Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES, with "Bs.D" as an alternate symbol
 - Add "VES" as the disambiguate symbol for VES (Venezuelan Bolívar Soberano), which shares the "Bs" symbol with VED
 - Fix symbol for XOF (West African CFA Franc) to "F.CFA" instead of "Fr", with "XOF" as the disambiguate symbol
+- Fix symbol for XAF (Central African CFA Franc) to "FCFA" instead of "CFA", with "XAF" as the disambiguate symbol, like XOF
+- Fix symbol for XOF (West African CFA Franc) to "FCFA" instead of "Fr", with "XOF" as the disambiguate symbol
 - Fix symbol for XPF (CFP Franc) to "F", the one used locally; "₣" (the French franc sign) moves to the alternate symbols
 - Fix the symbols for IQD (Iraqi Dinar) and LYD (Libyan Dinar), which had their letters in reverse order: "د.ع" and "د.ل", like BHD in #958
 - Fix `Money#/` on an instance of a `Money` subclass treating a plain `Money` divisor as a number, so it returned a `Money` instead of the documented `Float`
@@ -15,6 +17,7 @@
 - Fix `Money#remainder` returning the negated divisor instead of zero when the amount is zero or divides evenly with a different sign
 - Fix the `Money#allocate` documentation, which described a round-robin distribution of the left-over pennies; they go to the parts listed first
 - Fix `Money#format` with `rounded_infinite_precision: true` ignoring `Money.rounding_mode`
+- Fix `Money#allocate`/`Money::Allocation.generate` flooring integer splits instead of truncating towards zero, so negative amounts put the left-over on the last part; negative allocations now mirror positive ones
 
 ## 7.1.1
 
