@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES, with "Bs.D" as an alternate symbol
+- Add "VES" as the disambiguate symbol for VES (Venezuelan Bolívar Soberano), which shares the "Bs" symbol with VED
+- Fix symbol for XOF (West African CFA Franc) to "F.CFA" instead of "Fr", with "XOF" as the disambiguate symbol
 - Fix symbol for XAF (Central African CFA Franc) to "FCFA" instead of "CFA", with "XAF" as the disambiguate symbol, like XOF
 - Fix symbol for XOF (West African CFA Franc) to "FCFA" instead of "Fr", with "XOF" as the disambiguate symbol
 - Fix symbol for XPF (CFP Franc) to "F", the one used locally; "₣" (the French franc sign) moves to the alternate symbols
