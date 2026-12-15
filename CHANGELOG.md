@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 7.2.0
+
 - Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES, with "Bs.D" as an alternate symbol
 - Add "VES" as the disambiguate symbol for VES (Venezuelan Bolívar Soberano), which shares the "Bs" symbol with VED
 - Fix symbol for XOF (West African CFA Franc) to "FCFA" instead of "Fr", with "XOF" as the disambiguate symbol
