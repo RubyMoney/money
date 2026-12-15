@@ -36,6 +36,7 @@ YARD::Rake::YardocTask.new do |t|
   t.options << "--title" << gemspec.description
   t.options << "--files" << "CHANGELOG.md,LICENSE"
   t.options << "--markup" << "markdown"
+  t.options << "--no-private"
   t.options << "--markup-provider" << "redcarpet" unless RUBY_PLATFORM == "java"
 end
 

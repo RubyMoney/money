@@ -4,6 +4,8 @@ class Money
   module Arithmetic
     # Wrapper for coerced numeric values to distinguish
     # when numeric was on the 1st place in operation.
+    #
+    # @private
     CoercedNumeric = Struct.new(:value) do
       # Proxy #zero? method to skip unnecessary typecasts. See #- and #+.
       def zero?
