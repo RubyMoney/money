@@ -152,6 +152,10 @@ RSpec.describe "Money formatting" do
       it "displays a decimal part when infinite_precision is true", :default_infinite_precision_true do
         expect(Money.new(10_00.1, "VUV").format).to eq "Vt1,000.1"
       end
+
+      it "does not display a zero decimal part when infinite_precision is true", :default_infinite_precision_true do
+        expect(Money.new(10_00, "VUV").format).to eq "Vt1,000"
+      end
     end
 
     it "respects the thousands_separator and decimal_mark defaults" do
@@ -549,7 +553,7 @@ RSpec.describe "Money formatting" do
         expect(Money.new(BigDecimal("123.5"), "BHD").format(rounded_infinite_precision: true)).to eq "د.ب0.124"
         expect(Money.new(BigDecimal("100.1"), "USD").format(rounded_infinite_precision: true)).to eq "$1.00"
         expect(Money.new(BigDecimal("109.5"), "USD").format(rounded_infinite_precision: true)).to eq "$1.10"
-        expect(Money.new(BigDecimal("1.7"), "MGA").format(rounded_infinite_precision: true)).to eq "Ar2.0"
+        expect(Money.new(BigDecimal("1.7"), "MGA").format(rounded_infinite_precision: true)).to eq "Ar2"
       end
 
       it "uses the rounding mode" do
@@ -598,7 +602,7 @@ RSpec.describe "Money formatting" do
           expect(Money.new(BigDecimal("123.5"), "BHD").format(rounded_infinite_precision: true)).to eq "د.ب0,124"
           expect(Money.new(BigDecimal("100.1"), "USD").format(rounded_infinite_precision: true)).to eq "$1,00"
           expect(Money.new(BigDecimal("109.5"), "USD").format(rounded_infinite_precision: true)).to eq "$1,10"
-          expect(Money.new(BigDecimal("1"), "MGA").format(rounded_infinite_precision: true)).to eq "Ar1,0"
+          expect(Money.new(BigDecimal("1"), "MGA").format(rounded_infinite_precision: true)).to eq "Ar1"
         end
       end
     end
