@@ -47,6 +47,11 @@ RSpec.describe Money::Bank::VariableExchange do
           expect(bank.exchange_with(Money.new(100, "USD"), "EUR")).to eq Money.new(133, "EUR")
         end
 
+        it "exchanges with a Rational rate" do
+          bank.add_rate("USD", "EUR", Rational(1, 3))
+          expect(bank.exchange_with(Money.new(300, "USD"), "EUR")).to eq Money.new(100, "EUR")
+        end
+
         it "truncates extra digits" do
           expect(bank.exchange_with(Money.new(10, "USD"), "EUR")).to eq Money.new(13, "EUR")
         end

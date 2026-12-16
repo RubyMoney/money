@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix exchange with a Rational rate raising after `add_rate` accepts it
+
 ## 7.2.0
 
 - Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES, with "Bs.D" as an alternate symbol
