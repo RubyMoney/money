@@ -54,7 +54,7 @@ class Money
       # It defaults to using an in-memory, thread safe store instance for
       # storing exchange rates.
       #
-      # @param [RateStore] st An exchange rate store, used to persist exchange rate pairs.
+      # @param [RateStore] store An exchange rate store, used to persist exchange rate pairs.
       # @yield [n] Optional block to use when rounding after exchanging one
       #  currency for another. See +Money::bank::base+
       def initialize(store = Money::RatesStore::Memory.new, &)
@@ -165,7 +165,7 @@ class Money
       # @param [Currency, String, Symbol] from Currency to exchange from.
       # @param [Currency, String, Symbol] to Currency to exchange to.
       # @param [Numeric] rate Rate to use when exchanging currencies.
-      # @param [Hash] opts Options hash to set special parameters. Backwards compatibility only.
+      # @param [Hash] _opts Options hash to set special parameters. Backwards compatibility only.
       #
       # @return [Numeric]
       #
@@ -183,7 +183,7 @@ class Money
       #
       # @param [Currency, String, Symbol] from Currency to exchange from.
       # @param [Currency, String, Symbol] to Currency to exchange to.
-      # @param [Hash] opts Options hash to set special parameters. Backwards compatibility only.
+      # @param [Hash] _opts Options hash to set special parameters. Backwards compatibility only.
       #
       # @return [Numeric]
       #
@@ -204,7 +204,7 @@ class Money
       #
       # @param [Symbol] format Request format for the resulting string.
       # @param [String] file Optional file location to write the rates to.
-      # @param [Hash] opts Options hash to set special parameters. Backwards compatibility only.
+      # @param [Hash] _opts Options hash to set special parameters. Backwards compatibility only.
       #
       # @return [String]
       #
@@ -244,7 +244,7 @@ class Money
       #
       # @param [Symbol] format The format of +string+.
       # @param [String] string The rates string.
-      # @param [Hash] opts Options hash to set special parameters. Backwards compatibility only.
+      # @param [Hash] _opts Options hash to set special parameters. Backwards compatibility only.
       #
       # @return [self]
       #

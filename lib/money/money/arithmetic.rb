@@ -27,7 +27,7 @@ class Money
     # amount. Checks against objects that are not Money or a subclass will
     # always return false.
     #
-    # @param [Money] other_money Value to compare with.
+    # @param [Money] other Value to compare with.
     #
     # @return [Boolean]
     #
@@ -170,11 +170,11 @@ class Money
     #
     # Note that you can't multiply a Money object by an other +Money+ object.
     #
-    # @param [Numeric] value Number to multiply by.
+    # @param [Numeric] other Number to multiply by.
     #
     # @return [Money] The resulting money.
     #
-    # @raise [TypeError] If +value+ is NOT a number.
+    # @raise [TypeError] If +other+ is NOT a number.
     #
     # @example
     #   Money.new(100) * 2 #=> #<Money @fractional=200>
@@ -194,7 +194,7 @@ class Money
     #
     # +Money/Numeric+ returns +Money+. +Money/Money+ returns +Float+.
     #
-    # @param [Money, Numeric] value Number to divide by.
+    # @param [Money, Numeric] other Number to divide by.
     #
     # @return [Money] The resulting money if you divide Money by a number.
     # @return [Float] The resulting number if you divide Money by a Money.
@@ -283,7 +283,7 @@ class Money
 
     # Synonym for +#modulo+.
     #
-    # @param [Money, Integer] val Number take modulo with.
+    # @param [Money, Integer] other Number take modulo with.
     #
     # @return [Money]
     #

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
+
 ## 7.2.0
 
 - Add VED (Venezuelan Bolívar Digital, ISO 4217 numeric 926), which Venezuela introduced in October 2021 alongside VES, with "Bs.D" as an alternate symbol
