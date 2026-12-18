@@ -265,7 +265,7 @@ class Money
   def self.add_rate: (
       (Money::Currency | string | Symbol) from_currency,
       (Money::Currency | string | Symbol) to_currency,
-      (Money::Currency | string | Symbol) rate)
+      Numeric rate)
     -> Numeric
 
   # Sets the default bank to be a SingleCurrency bank that raises on

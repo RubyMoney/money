@@ -190,10 +190,10 @@ class Money
     #   Money::Currency.new(:usd) #=> #<Money::Currency id: usd ...>
     def initialize: (untyped id) -> void
 
-    # Compares +self+ with +other_currency+ against the value of +priority+
+    # Compares +self+ with +other+ against the value of +priority+
     # attribute.
     #
-    # @param [Money::Currency] other_currency The currency to compare to.
+    # @param [Money::Currency] other The currency to compare to.
     #
     # @return [-1,0,1] -1 if less than, 0 is equal to, 1 if greater than
     #
@@ -203,12 +203,12 @@ class Money
     #   c1 <=> c2 #=> 1
     #   c2 <=> c1 #=> -1
     #   c1 <=> c1 #=> 0
-    def <=>: (untyped other_currency) -> untyped
+    def <=>: (untyped other) -> untyped
 
-    # Compares +self+ with +other_currency+ and returns +true+ if the are the
+    # Compares +self+ with +other+ and returns +true+ if they are the
     # same or if their +id+ attributes match.
     #
-    # @param [Money::Currency] other_currency The currency to compare to.
+    # @param [Money::Currency] other The currency to compare to.
     #
     # @return [Boolean]
     #
@@ -217,7 +217,7 @@ class Money
     #   c2 = Money::Currency.new(:jpy)
     #   c1 == c1 #=> true
     #   c1 == c2 #=> false
-    def ==: (Money::Currency? other_currency) -> bool
+    def ==: (Money::Currency? other) -> bool
 
     private
 
