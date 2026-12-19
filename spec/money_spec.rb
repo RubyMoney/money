@@ -596,6 +596,12 @@ RSpec.describe Money do
       expect(Money.new(-3_01, "USD").to_nearest_cash_value).to eq(Money.new(-3_01, "USD"))
     end
 
+    it "rounds currencies without subunits to whole coins" do
+      expect(Money.new(125, "XOF").to_nearest_cash_value).to eq(Money.new(125, "XOF"))
+      expect(Money.new(1_020, "PYG").to_nearest_cash_value).to eq(Money.new(1_000, "PYG"))
+      expect(Money.new(1_030, "PYG").to_nearest_cash_value).to eq(Money.new(1_050, "PYG"))
+    end
+
     it "raises an error if smallest denomination is not defined" do
       expect { Money.new(1_00, "XAG").to_nearest_cash_value }
         .to raise_error(Money::UndefinedSmallestDenomination)
