@@ -20,15 +20,22 @@ class Money
     #   Defaults to true (whole amounts).
     #
     # @return [Array<Numeric>] An array containing the allocated amounts.
-    # @raise [ArgumentError] If parts is empty or not provided.
+    # @raise [ArgumentError] If parts is empty, or a proportion is negative
+    #   or not finite. A negative proportion has no meaning as a share of
+    #   the amount, and used to break the guarantee above: allocating 100
+    #   by [-1, 2] returned [0, 200], and by [Float::NAN, 1] returned
+    #   [0, 0], silently losing the whole amount.
     def self.generate(amount, parts, decimal_cutoff = true)
       parts =
         if parts.is_a?(Numeric)
           Array.new(parts, 1)
-        elsif parts.all?(&:zero?)
-          Array.new(parts.count, 1)
         else
-          parts.dup
+          invalid = parts.any? do |part|
+            !part.is_a?(Numeric) || part.negative? || (part.respond_to?(:finite?) && !part.finite?)
+          end
+          raise ArgumentError, "parts must be non-negative finite numbers" if invalid
+
+          parts.all?(&:zero?) ? Array.new(parts.count, 1) : parts.dup
         end
 
       raise ArgumentError, "need at least one part" if parts.empty?
