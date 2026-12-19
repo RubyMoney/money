@@ -104,6 +104,22 @@ RSpec.describe Money::Allocation do
       expect { described_class.generate(100, []) }.to raise_error(ArgumentError)
     end
 
+    it "raises an error for negative proportions" do
+      # These used to return parts that did not add up to the amount:
+      # [-1, 2] gave [0, 200] and [-1, -1] gave [0, 0] for an amount of 100.
+      expect { described_class.generate(100, [-1, 2]) }.to raise_error(ArgumentError)
+      expect { described_class.generate(100, [2, -1]) }.to raise_error(ArgumentError)
+      expect { described_class.generate(100, [-1, -1]) }.to raise_error(ArgumentError)
+      expect { described_class.generate(100, [Rational(-1, 2), 1]) }.to raise_error(ArgumentError)
+    end
+
+    it "raises an error for non-finite proportions" do
+      # [Float::NAN, 1] used to give [0, 0], losing the whole amount.
+      expect { described_class.generate(100, [Float::NAN, 1]) }.to raise_error(ArgumentError)
+      expect { described_class.generate(100, [Float::INFINITY, 1]) }.to raise_error(ArgumentError)
+      expect { described_class.generate(100, [BigDecimal("NaN"), 1]) }.to raise_error(ArgumentError)
+    end
+
     context "with whole amounts" do
       it "returns the amount when array contains only one element" do
         expect(described_class.generate(100, [1])).to eq([100])

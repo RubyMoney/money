@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix `Money#allocate`/`Money::Allocation.generate` silently returning parts that do not add up to the amount for negative or non-finite proportions (allocating 100 by `[-1, 2]` gave `[0, 200]`, and by `[Float::NAN, 1]` gave `[0, 0]`); they now raise `ArgumentError`
 - Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
 - Fix `Money#format` with infinite precision showing a zero decimal part for whole amounts in currencies without subunits: `Money.new(2, "JPY").format` gave "¥2.0" instead of "¥2"
 
