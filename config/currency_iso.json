@@ -2316,7 +2316,7 @@
     "decimal_mark": ".",
     "thousands_separator": ",",
     "iso_numeric": "800",
-    "smallest_denomination": 10
+    "smallest_denomination": 50
   },
   "usd": {
     "priority": 1,
@@ -2651,7 +2651,7 @@
     "decimal_mark": ".",
     "thousands_separator": ",",
     "iso_numeric": "953",
-    "smallest_denomination": 1
+    "smallest_denomination": 5
   },
   "xpt": {
     "priority": 100,
