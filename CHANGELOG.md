@@ -4,6 +4,7 @@
 
 - Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
 - Fix `Money#format` with infinite precision showing a zero decimal part for whole amounts in currencies without subunits: `Money.new(2, "JPY").format` gave "¥2.0" instead of "¥2"
+- Fix the smallest denomination of BIF, DJF, GNF, KMF, PYG, RWF, UGX, XAF, XOF and XPF, which was still in hundredths although these currencies have no subunits: `Money.new(125, "XOF").to_nearest_cash_value` gave 100 instead of 125
 
 ## 7.2.0
 
