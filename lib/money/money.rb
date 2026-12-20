@@ -556,9 +556,10 @@ class Money
     exchange_to("EUR")
   end
 
-  # Splits a given amount in parts without losing pennies. The left-over pennies will be
-  # distributed round-robin amongst the parties. This means that parts listed first will likely
-  # receive more pennies than ones listed later.
+  # Splits a given amount in parts without losing pennies. Parts are allocated from the last
+  # one to the first, each truncated to whole pennies, and the first part receives whatever
+  # remains, so the left-over pennies go to the parts listed first. This means that parts
+  # listed first will likely receive more pennies than ones listed later.
   #
   # Pass [2, 1, 1] as input to give twice as much to part1 as part2 or
   # part3 which results in 50% of the cash to party1, 25% to part2, and 25% to part3. Passing a

@@ -24,9 +24,41 @@ RSpec.describe Money::Allocation do
         expect(described_class.generate(100, 3)).to eq([34, 33, 33])
         expect(described_class.generate(100, 6)).to eq([17, 17, 17, 17, 16, 16])
       end
+
+      it "truncates towards zero so negative amounts mirror positive ones" do
+        expect(described_class.generate(-5, 2)).to eq([-3, -2])
+        expect(described_class.generate(-2, 3)).to eq([-1, -1, 0])
+        expect(described_class.generate(-100, 3)).to eq([-34, -33, -33])
+        expect(described_class.generate(-100, 6)).to eq([-17, -17, -17, -17, -16, -16])
+      end
+
+      it "returns zeros when the amount is zero" do
+        expect(described_class.generate(0, 3)).to eq([0, 0, 0])
+        expect(described_class.generate(0, 3, 2)).to eq([0, 0, 0])
+        expect(described_class.generate(0, 3, false)).to eq([0, 0, 0])
+      end
+
+      it "rounds the splits to the given number of decimal places" do
+        expect(described_class.generate(100, 3, 2)).to eq([33.33, 33.34, 33.33])
+        expect(described_class.generate(-100, 3, 2)).to eq([-33.33, -33.34, -33.33])
+      end
     end
 
     context "with fractional amounts" do
+      it "rounds the splits to the given number of decimal places" do
+        expect(described_class.generate(BigDecimal("100.25"), 3, 2)).to eq(
+          [BigDecimal("33.41"), BigDecimal("33.42"), BigDecimal("33.42")],
+        )
+        expect(described_class.generate(BigDecimal("-100.25"), 3, 2)).to eq(
+          [BigDecimal("-33.41"), BigDecimal("-33.42"), BigDecimal("-33.42")],
+        )
+      end
+
+      it "truncates towards zero so negative amounts mirror positive ones" do
+        expect(described_class.generate(BigDecimal(-100), 3)).to eq([-34, -33, -33])
+        expect(described_class.generate(-100.0, 3)).to eq([-34, -33, -33])
+      end
+
       it "returns the amount when 1 is given" do
         expect(described_class.generate(BigDecimal(100), 1, false)).to eq([BigDecimal(100)])
       end
@@ -99,6 +131,16 @@ RSpec.describe Money::Allocation do
       it "handles zero arguments" do
         expect(described_class.generate(100, [1, 1, 0])).to eq([50, 50, 0])
         expect(described_class.generate(100, [0, 1, 1])).to eq([0, 50, 50])
+      end
+
+      it "splits evenly when every part is zero" do
+        expect(described_class.generate(100, [0, 0, 0])).to eq([34, 33, 33])
+        expect(described_class.generate(7, [0, 0])).to eq([4, 3])
+      end
+
+      it "truncates towards zero so negative amounts mirror positive ones" do
+        expect(described_class.generate(-10, [1, 1, 2])).to eq([-3, -2, -5])
+        expect(described_class.generate(-100, [1, 1, 1])).to eq([-34, -33, -33])
       end
     end
 

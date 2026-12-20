@@ -69,6 +69,7 @@ RSpec.describe Money::Currency do
       expect(described_class.find_by_iso_numeric(208)).not_to eq described_class.new(:eur)
       expect(described_class.find_by_iso_numeric("840")).to eq   described_class.new(:usd)
       expect(described_class.find_by_iso_numeric(51)).to eq described_class.new(:amd)
+      expect(described_class.find_by_iso_numeric(926)).to eq described_class.new(:ved)
 
       expect(described_class.find_by_iso_numeric(mock_class.new)).to eq described_class.new(:dkk)
       expect(described_class.find_by_iso_numeric(mock_class.new)).not_to eq described_class.new(:usd)
