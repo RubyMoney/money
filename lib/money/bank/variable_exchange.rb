@@ -131,7 +131,13 @@ class Money
       end
 
       def exchange(fractional, rate, &)
-        ex = fractional * (rate.is_a?(Rational) ? rate.to_d(Money.conversion_precision) : BigDecimal(rate.to_s))
+        decimal_rate =
+          if rate.is_a?(Rational)
+            rate.to_d(Money.conversion_precision)
+          else
+            BigDecimal(rate.to_s)
+          end
+        ex = fractional * decimal_rate
         if block_given?
           yield ex
         elsif @rounding_method
