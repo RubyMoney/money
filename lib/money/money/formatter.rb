@@ -298,8 +298,29 @@ class Money
     end
 
     def format_whole_part(value)
+      pattern = rules[:delimiter_pattern]
+      group_size = FormattingRules::DELIMITER_GROUP_SIZES[pattern]
+
+      # The value has only digits. The built-in patterns put a separator before
+      # the last 3 digits, then before each group of group_size digits.
+      if group_size
+        return value.dup if value.length <= 3
+
+        separator = thousands_separator
+        separator = separator.to_s unless separator.is_a?(String)
+        if separator.is_a?(String)
+          result = value.dup
+          index = value.length - 3
+          while index > 0
+            result.insert(index, separator)
+            index -= group_size
+          end
+          return result
+        end
+      end
+
       # Apply thousands_separator
-      value.gsub(rules[:delimiter_pattern]) do |digit_to_delimit|
+      value.gsub(pattern) do |digit_to_delimit|
         "#{digit_to_delimit}#{thousands_separator}"
       end
     end
