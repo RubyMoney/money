@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix possible remote code execution in `Money::Bank::VariableExchange#import_rates` with the `:ruby` format (#928). It no longer uses `Marshal.load`, and raises `ArgumentError` for data containing anything other than strings, numbers and `nil`
+- Deprecate the `:ruby` format of `Money::Bank::VariableExchange#import_rates` and `#export_rates`. Use `:json` instead
 - Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
 - Fix `Money#format` with infinite precision showing a zero decimal part for whole amounts in currencies without subunits: `Money.new(2, "JPY").format` gave "¥2.0" instead of "¥2"
 

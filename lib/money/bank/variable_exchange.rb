@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "money/bank/base"
+require "money/bank/marshal_rates"
 require "money/rates_store/memory"
 require "json"
 require "yaml"
@@ -48,7 +49,7 @@ class Money
       # Available formats for importing/exporting rates.
       RATE_FORMATS = [:json, :ruby, :yaml].freeze
       SERIALIZER_SEPARATOR = "_TO_"
-      FORMAT_SERIALIZERS = { json: JSON, ruby: Marshal, yaml: YAML }.freeze
+      FORMAT_SERIALIZERS = { json: JSON, ruby: MarshalRates, yaml: YAML }.freeze
 
       # Initializes a new +Money::Bank::VariableExchange+ object.
       # It defaults to using an in-memory, thread safe store instance for
@@ -200,7 +201,7 @@ class Money
 
       # Return the known rates as a string in the format specified. If +file+
       # is given will also write the string out to the file specified.
-      # Available formats are +:json+, +:ruby+ and +:yaml+.
+      # Available formats are +:json+, +:yaml+ and +:ruby+ (deprecated).
       #
       # @param [Symbol] format Request format for the resulting string.
       # @param [String] file Optional file location to write the rates to.
@@ -219,6 +220,8 @@ class Money
       #   s #=> "{\"USD_TO_CAD\":1.24515,\"CAD_TO_USD\":0.803115}"
       def export_rates(format, file = nil, _opts = {})
         raise Money::Bank::UnknownRateFormat unless RATE_FORMATS.include?(format)
+
+        warn_ruby_format_deprecation if format == :ruby
 
         store.transaction do
           s = FORMAT_SERIALIZERS[format].dump(rates)
@@ -239,7 +242,7 @@ class Money
       end
 
       # Loads rates provided in +string+ given the specified format. Available
-      # formats are +:json+, +:ruby+ and +:yaml+.
+      # formats are +:json+, +:yaml+ and +:ruby+ (deprecated).
       # Delegates to +Money::RatesStore::Memory+
       #
       # @param [Symbol] format The format of +string+.
@@ -260,11 +263,7 @@ class Money
       def import_rates(format, string, _opts = {})
         raise Money::Bank::UnknownRateFormat unless RATE_FORMATS.include?(format)
 
-        if format == :ruby
-          warn "[WARNING] Using :ruby format when importing rates is potentially unsafe and " \
-               "might lead to remote code execution via Marshal.load deserializer. Consider using " \
-               "safe alternatives such as :json and :yaml."
-        end
+        warn_ruby_format_deprecation if format == :ruby
 
         store.transaction do
           data = format == :json ? JSON.parse(string) : FORMAT_SERIALIZERS[format].load(string)
@@ -276,6 +275,13 @@ class Money
         end
 
         self
+      end
+
+      private
+
+      def warn_ruby_format_deprecation
+        warn "[DEPRECATION] The `:ruby` rate format is deprecated and will be removed in the next " \
+             "major release - use `:json` instead."
       end
     end
   end
