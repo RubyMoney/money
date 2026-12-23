@@ -132,6 +132,9 @@ class Money
     #   Money.new(-100, "GBP").format(sign_before_symbol: false) #=> "£-1.00"
     #   Money.new(-100, "GBP").format                               #=> "£-1.00"
     #
+    #   # When the symbol comes after the number, the sign stays in front of the number
+    #   Money.new(-100, "PLN").format(sign_before_symbol: true)  #=> "-1,00 zł"
+    #
     # @option rules [Boolean] :sign_positive (false) Whether positive numbers should be
     #  signed, too.
     #
@@ -250,7 +253,7 @@ class Money
         sign = "+"
       end
 
-      if rules[:sign_before_symbol] == true
+      if rules[:sign_before_symbol] == true && symbol_before_number?
         sign_before = sign
         sign = ""
       end
@@ -268,6 +271,10 @@ class Money
       else
         "#{sign_before}#{sign}#{formatted_number}"
       end
+    end
+
+    def symbol_before_number?
+      rules[:format][/%[un]/] == "%u"
     end
 
     def append_currency_symbol(formatted_number)

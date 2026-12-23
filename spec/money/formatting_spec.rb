@@ -545,6 +545,13 @@ RSpec.describe "Money formatting" do
       end
     end
 
+    describe ":sign_before_symbol option" do
+      it "keeps the sign in front of the number when the symbol comes after it" do
+        expect(Money.new(-123, "PLN").format(sign_before_symbol: true)).to eq "-1,23 zł"
+        expect(Money.new(123, "PLN").format(sign_before_symbol: true, sign_positive: true)).to eq "+1,23 zł"
+      end
+    end
+
     describe ":rounded_infinite_precision option", :default_infinite_precision_true do
       it "does round fractional when set to true" do
         expect(Money.new(BigDecimal("12.1"), "USD").format(rounded_infinite_precision: true)).to eq "$0.12"
@@ -625,6 +632,8 @@ RSpec.describe "Money formatting" do
         expect(money.format(format: "%n%u", sign_before_symbol: false)).to eq("-99.99$")
         expect(money.format(format: "%u%n", sign_before_symbol: false)).to eq("$-99.99")
         expect(money.format(format: "%u%n", sign_before_symbol: true)).to eq("-$99.99")
+        expect(money.format(format: "%n%u", sign_before_symbol: true)).to eq("-99.99$")
+        expect(money.format(format: "%n", sign_before_symbol: true)).to eq("-99.99")
       end
     end
 

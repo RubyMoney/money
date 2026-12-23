@@ -191,6 +191,8 @@ class Money
 
     def append_sign: (untyped formatted_number) -> string
 
+    def symbol_before_number?: () -> bool
+
     def append_currency_symbol: (untyped formatted_number) -> string
 
     def show_free_text?: () -> untyped
