@@ -180,11 +180,21 @@ RSpec.describe Money::Bank::VariableExchange do
     end
 
     context "with format == :ruby" do
+      # rubocop:disable RSpec/SubjectStub
+      before { allow(bank).to receive(:warn) }
+
       # rubocop:disable Security/MarshalLoad
       it "returns rates formatted as ruby objects" do
         expect(Marshal.load(bank.export_rates(:ruby))).to eq expected_rates
       end
       # rubocop:enable Security/MarshalLoad
+
+      it "prints a deprecation warning" do
+        bank.export_rates(:ruby)
+
+        expect(bank).to have_received(:warn).with(/\A\[DEPRECATION\] The `:ruby` rate format/)
+      end
+      # rubocop:enable RSpec/SubjectStub
     end
 
     context "with format == :yaml" do
@@ -243,6 +253,9 @@ RSpec.describe Money::Bank::VariableExchange do
     context "with format == :ruby" do
       let(:dump) { Marshal.dump({ "USD_TO_EUR" => 1.25, "USD_TO_JPY" => 2.55 }) }
 
+      # rubocop:disable RSpec/SubjectStub
+      before { allow(bank).to receive(:warn) }
+
       it "loads the rates provided" do
         bank.import_rates(:ruby, dump)
 
@@ -250,15 +263,103 @@ RSpec.describe Money::Bank::VariableExchange do
         expect(bank.get_rate("USD", "JPY")).to eq 2.55
       end
 
-      # rubocop:disable RSpec/SubjectStub
-      it "prints a warning" do
-        allow(bank).to receive(:warn)
-
+      it "prints a deprecation warning" do
         bank.import_rates(:ruby, dump)
 
-        expect(bank)
-          .to have_received(:warn)
-          .with(include("[WARNING] Using :ruby format when importing rates is potentially unsafe"))
+        expect(bank).to have_received(:warn).with(/\A\[DEPRECATION\] The `:ruby` rate format/)
+      end
+
+      it "loads every kind of number, including repeated ones" do
+        big_decimal = BigDecimal("-1.25")
+        rational = Rational(2**70, 3)
+        numbers = [
+          0, 1, -1, 122, 123, -123, -124, 255, 256, -256, -257, 65_536, -65_537, 2**30, -(2**30), 2**70, -(2**70),
+          0.1, 0.1, -1e-20, 1e100, Float::INFINITY, -Float::INFINITY,
+          big_decimal, big_decimal, BigDecimal("0.1"), rational, rational, Rational(-1, 3), big_decimal, "1.5",
+        ]
+        rates = numbers.each_with_index.to_h { |number, index| ["USD_TO_X#{index}", number] }
+
+        bank.import_rates(:ruby, Marshal.dump(rates))
+
+        expect(bank.rates).to eq rates
+        expect(bank.rates.values.map(&:class)).to eq numbers.map(&:class)
+      end
+
+      it "loads rates without a value" do
+        bank.add_rate("USD", "EUR", nil)
+        bank.add_rate("USD", "JPY", 2.55)
+        other_bank = described_class.new
+        allow(other_bank).to receive(:warn)
+
+        other_bank.import_rates(:ruby, bank.export_rates(:ruby))
+
+        expect(other_bank.rates).to eq("USD_TO_EUR" => nil, "USD_TO_JPY" => 2.55)
+      end
+
+      it "ignores trailing data" do
+        bank.import_rates(:ruby, "#{dump}\n")
+
+        expect(bank.get_rate("USD", "EUR")).to eq 1.25
+      end
+
+      it "loads a hash with a default value" do
+        bank.import_rates(:ruby, Marshal.dump(Hash.new(0).merge("USD_TO_EUR" => 1.25)))
+
+        expect(bank.rates).to eq("USD_TO_EUR" => 1.25)
+      end
+
+      it "loads strings in other encodings, including repeated values" do
+        number = BigDecimal("1.25")
+        rates = { "USD_TO_EUR" => number, "USD_TO_JPY" => "2.55", "USD_TO_CAD" => number }
+        rates = rates.to_h { |key, rate| [key.encode("ISO-8859-1"), rate.is_a?(String) ? rate.encode("Shift_JIS") : rate] }
+
+        bank.import_rates(:ruby, Marshal.dump(rates))
+
+        expect(bank.rates).to eq("USD_TO_EUR" => number, "USD_TO_JPY" => "2.55", "USD_TO_CAD" => number)
+        expect(bank.rates["USD_TO_JPY"].encoding).to eq Encoding::Shift_JIS
+      end
+
+      it "rejects unknown encodings" do
+        data = Marshal.dump({ "USD_TO_EUR".encode("ISO-8859-1") => 1.25 }).sub("ISO-8859-1", "ISO-8859-X")
+
+        expect { bank.import_rates(:ruby, data) }.to raise_error(ArgumentError)
+      end
+
+      it "rejects deeply nested data" do
+        rational = Marshal.dump({ "USD_TO_EUR" => Rational(1, 3) })
+        header = rational.byteslice(0, rational.index("[".b) + 2)
+        data = header + ("U;\x06[\x07".b * 100_000)
+
+        expect { bank.import_rates(:ruby, data) }.to raise_error(ArgumentError, /unsupported data/)
+      end
+
+      it "never deserializes objects" do
+        gadget = Class.new do
+          def marshal_dump = []
+
+          def marshal_load(_data)
+            raise "marshal_load must never be called while importing rates"
+          end
+        end
+        stub_const("MarshalGadget", gadget)
+        allow(Marshal).to receive(:load)
+
+        [
+          { "USD_TO_EUR" => gadget.new },
+          { gadget.new => 1.25 },
+          { "USD_TO_EUR" => [gadget.new] },
+          gadget.new,
+        ].each do |payload|
+          expect { bank.import_rates(:ruby, Marshal.dump(payload)) }.to raise_error(ArgumentError, /unsupported data/)
+        end
+        expect(Marshal).not_to have_received(:load)
+        expect(bank.rates).to be_empty
+      end
+
+      it "rejects truncated data" do
+        (0...dump.bytesize).each do |size|
+          expect { bank.import_rates(:ruby, dump.byteslice(0, size)) }.to raise_error(ArgumentError)
+        end
       end
       # rubocop:enable RSpec/SubjectStub
     end
