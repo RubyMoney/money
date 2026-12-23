@@ -2,6 +2,14 @@
 
 class Money
   class FormattingRules
+    # from https://blog.revathskumar.com/2014/11/regex-comma-seperated-indian-currency-format.html
+    SOUTH_ASIAN_DELIMITER_PATTERN = /(\d+?)(?=(\d\d)+(\d)(?!\d))(\.\d+)?/
+    DELIMITER_PATTERN = /(\d)(?=(?:\d{3})+(?:[^\d]{1}|$))/
+    DELIMITER_GROUP_SIZES = {
+      DELIMITER_PATTERN => 3,
+      SOUTH_ASIAN_DELIMITER_PATTERN => 2,
+    }.compare_by_identity.freeze
+
     def initialize(currency, *raw_rules)
       @currency = currency
 
@@ -84,10 +92,9 @@ class Money
 
     def delimiter_pattern_rule(rules)
       if rules[:south_asian_number_formatting]
-        # from https://blog.revathskumar.com/2014/11/regex-comma-seperated-indian-currency-format.html
-        /(\d+?)(?=(\d\d)+(\d)(?!\d))(\.\d+)?/
+        SOUTH_ASIAN_DELIMITER_PATTERN
       else
-        /(\d)(?=(?:\d{3})+(?:[^\d]{1}|$))/
+        DELIMITER_PATTERN
       end
     end
   end

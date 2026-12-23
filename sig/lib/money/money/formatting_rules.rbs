@@ -1,5 +1,11 @@
 class Money
   class FormattingRules
+    SOUTH_ASIAN_DELIMITER_PATTERN: ::Regexp
+
+    DELIMITER_PATTERN: ::Regexp
+
+    DELIMITER_GROUP_SIZES: Hash[::Regexp, Integer]
+
     @rules: Hash[Symbol, untyped]
 
     def initialize: (untyped currency, *untyped raw_rules) -> void
