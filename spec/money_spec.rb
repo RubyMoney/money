@@ -198,6 +198,14 @@ RSpec.describe Money do
       expect(Money.from_amount(1, "USD")).to eq Money.new(1_00, "USD")
       expect(Money.from_amount(1, "TND")).to eq Money.new(1_000, "TND")
       expect(Money.from_amount(1, "JPY")).to eq Money.new(1, "JPY")
+      expect(Money.from_amount(1, "XNO")).to eq Money.new(10**30, "XNO")
+    end
+
+    it "keeps every subunit of a currency with 30 decimal places" do
+      money = Money.from_amount("1.000000000000000000000000000001".to_d, "XNO")
+      expect(money.fractional).to eq 1_000_000_000_000_000_000_000_000_000_001
+      expect(money.to_d).to eq "1.000000000000000000000000000001".to_d
+      expect(Money.new(1, "XNO").to_d).to eq "0.000000000000000000000000000001".to_d
     end
 
     it "rounds the given amount to subunits" do
@@ -958,6 +966,13 @@ RSpec.describe Money do
 
     it "does not lose pennies" do
       expect(Money.us_dollar(5).split(2)).to eq [Money.us_dollar(3), Money.us_dollar(2)]
+    end
+
+    it "splits a currency with 30 decimal places without losing a subunit" do
+      moneys = Money.new(10**30, "XNO").split(3)
+      third = 333_333_333_333_333_333_333_333_333_333
+      expect(moneys.map(&:fractional)).to eq [third + 1, third, third]
+      expect(moneys.sum).to eq Money.new(10**30, "XNO")
     end
 
     it "splits a dollar" do

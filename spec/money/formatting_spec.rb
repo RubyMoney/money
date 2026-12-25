@@ -754,6 +754,7 @@ RSpec.describe "Money formatting" do
         expect(Money.new(1999_98, "SEK").format).to eq("1 999,98 kr")
         expect(Money.new(1999_98, "BCH").format).to eq("0.00199998 ₿")
         expect(Money.new(1999_98, "USDC").format).to eq("0.199998 USDC")
+        expect(Money.new(10**30, "XNO").format).to eq("Ӿ1.000000000000000000000000000000")
       end
     end
 
@@ -780,6 +781,7 @@ RSpec.describe "Money formatting" do
         expect(Money.new(1999_98, "USDC").format(disambiguate: true)).to eq("0.199998 USDC")
         expect(Money.new(1999_98, "VED").format(disambiguate: true)).to eq("VED1.999,98")
         expect(Money.new(1999_98, "VES").format(disambiguate: true)).to eq("VES1.999,98")
+        expect(Money.new(10**30, "XNO").format(disambiguate: true)).to eq("XNO1.000000000000000000000000000000")
       end
 
       it "nevers returns an ambiguous format" do
@@ -830,6 +832,9 @@ RSpec.describe "Money formatting" do
         expect(Money.new(100000000, "BTC").format(drop_trailing_zeros: true, symbol: false)).to eq "1"
         expect(Money.new(100000000, "BCH").format(drop_trailing_zeros: true, symbol: false)).to eq "1"
         expect(Money.new(110, "AUD").format(drop_trailing_zeros: true, symbol: false)).to eq "1.1"
+        expect(Money.new(1_500_000 * (10**24), "XNO").format(drop_trailing_zeros: true, symbol: false)).to eq "1.5"
+        expect(Money.new(1, "XNO").format(drop_trailing_zeros: true, symbol: false))
+          .to eq "0.000000000000000000000000000001"
       end
 
       specify "(drop_trailing_zeros: false) works as documented" do
