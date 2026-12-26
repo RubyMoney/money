@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the UAE Dirham sign (U+20C3) to the AED alternate symbols
 - Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
 - Fix `Money#format` with infinite precision showing a zero decimal part for whole amounts in currencies without subunits: `Money.new(2, "JPY").format` gave "¥2.0" instead of "¥2"
 
