@@ -297,10 +297,10 @@ class Money
       initialize_data!
     end
 
-    # Compares +self+ with +other_currency+ against the value of +priority+
+    # Compares +self+ with +other+ against the value of +priority+
     # attribute.
     #
-    # @param [Money::Currency] other_currency The currency to compare to.
+    # @param [Money::Currency] other The currency to compare to.
     #
     # @return [-1,0,1] -1 if less than, 0 is equal to, 1 if greater than
     #
@@ -321,10 +321,10 @@ class Money
       end
     end
 
-    # Compares +self+ with +other_currency+ and returns +true+ if the are the
+    # Compares +self+ with +other+ and returns +true+ if they are the
     # same or if their +id+ attributes match.
     #
-    # @param [Money::Currency] other_currency The currency to compare to.
+    # @param [Money::Currency] other The currency to compare to.
     #
     # @return [Boolean]
     #
