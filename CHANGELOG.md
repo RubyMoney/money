@@ -4,6 +4,7 @@
 
 - Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
 - Fix `Money#format` with infinite precision showing a zero decimal part for whole amounts in currencies without subunits: `Money.new(2, "JPY").format` gave "¥2.0" instead of "¥2"
+- Fix `Money#format` with `sign_before_symbol: true` putting the sign between the number and the symbol when the symbol comes last: `Money.new(-123, "PLN").format(sign_before_symbol: true)` gave "1,23 -zł" instead of "-1,23 zł"
 
 ## 7.2.0
 
