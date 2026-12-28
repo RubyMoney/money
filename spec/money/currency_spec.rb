@@ -242,6 +242,14 @@ RSpec.describe Money::Currency do
       described_class.unregister(:yyz)
       expect(described_class.find(:yyz)).to be_nil
     end
+
+    it "works before the currency table is loaded" do
+      described_class.instance_variable_set(:@table, nil)
+      expect(described_class.unregister("USD")).to be true
+      expect(described_class.find("USD")).to be_nil
+    ensure
+      described_class.reset!
+    end
   end
 
   # rubocop:disable Style/MapIntoArray
