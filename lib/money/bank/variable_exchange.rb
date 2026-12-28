@@ -267,7 +267,12 @@ class Money
         end
 
         store.transaction do
-          data = format == :json ? JSON.parse(string) : FORMAT_SERIALIZERS[format].load(string)
+          data =
+            case format
+            when :json then JSON.parse(string)
+            when :yaml then YAML.load(string, permitted_classes: [BigDecimal, Symbol])
+            else FORMAT_SERIALIZERS[format].load(string)
+            end
 
           data.each do |key, rate|
             from, to = key.split(SERIALIZER_SEPARATOR)
