@@ -204,7 +204,7 @@ class Money
           else
             curr.downcase.to_sym
           end
-        existed = @table.delete(key)
+        existed = table.delete(key)
         @stringified_keys = nil if existed
         existed ? true : false
       end
