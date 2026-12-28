@@ -270,6 +270,12 @@ RSpec.describe Money::Bank::VariableExchange do
         expect(bank.get_rate("USD", "EUR")).to eq 1.25
         expect(bank.get_rate("USD", "JPY")).to eq 2.55
       end
+
+      it "loads BigDecimal rates exported as yaml" do
+        bank.add_rate("USD", "EUR", BigDecimal("1.25"))
+        bank.import_rates(:yaml, bank.export_rates(:yaml))
+        expect(bank.get_rate("USD", "EUR")).to eq BigDecimal("1.25")
+      end
     end
 
     context "with unknown format" do
