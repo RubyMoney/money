@@ -187,6 +187,8 @@ RSpec.describe Money do
       expect(Money.from_amount(1, "USD")).to eq Money.new(1_00, "USD")
       expect(Money.from_amount(1.0, "USD")).to eq Money.new(1_00, "USD")
       expect(Money.from_amount("1".to_d, "USD")).to eq Money.new(1_00, "USD")
+      expect(Money.from_amount(Rational(1, 1), "USD")).to eq Money.new(1_00, "USD")
+      expect(Money.from_amount(Rational(1, 3), "USD")).to eq Money.new(33, "USD")
     end
 
     it "raises ArgumentError with unsupported argument" do
