@@ -319,7 +319,8 @@ class Money
     currency = Currency.wrap(currency) || Money.default_currency
     raise Currency::NoCurrency, "must provide a currency" if currency.nil?
 
-    value = amount.to_d * currency.subunit_to_unit
+    decimal_amount = amount.is_a?(Rational) ? amount.to_d(conversion_precision) : amount.to_d
+    value = decimal_amount * currency.subunit_to_unit
     new(value, currency, options)
   end
 
