@@ -189,6 +189,9 @@ RSpec.describe "Money formatting" do
       # Brazilian Real
       expect(one_thousand["BRL"]).to eq "R$1.000,00"
 
+      # Paraguayan Guaraní
+      expect(one_thousand["PYG"]).to eq "₲100.000"
+
       # Other
       expect(one_thousand["SEK"]).to eq "1 000,00 kr"
       expect(one_thousand["GHC"]).to eq "₵1,000.00"

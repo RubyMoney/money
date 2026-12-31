@@ -4,6 +4,7 @@
 
 - Fix the parameter names in the API docs and RBS signatures that no longer matched the code, and the type of `rate` in the `Money.add_rate` signature
 - Fix `Money#format` with infinite precision showing a zero decimal part for whole amounts in currencies without subunits: `Money.new(2, "JPY").format` gave "¥2.0" instead of "¥2"
+- Fix the thousands separator and decimal mark of PYG (Paraguayan Guaraní): `Money.new(1_500_000, "PYG").format` gave "₲1,500,000" instead of "₲1.500.000"
 
 ## 7.2.0
 
