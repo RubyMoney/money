@@ -1769,8 +1769,8 @@
     "subunit_to_unit": 1,
     "symbol_first": true,
     "html_entity": "&#x20B2;",
-    "decimal_mark": ".",
-    "thousands_separator": ",",
+    "decimal_mark": ",",
+    "thousands_separator": ".",
     "iso_numeric": "600",
     "smallest_denomination": 5000
   },
