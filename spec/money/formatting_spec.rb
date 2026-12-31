@@ -387,6 +387,37 @@ RSpec.describe "Money formatting" do
         expect(Money.us_dollar(100).format(decimal_mark: ",")).to eq "$1,00"
       end
 
+      specify "(decimal_mark: true) works as documented" do
+        expect(Money.us_dollar(100).format(decimal_mark: true)).to eq "$1.00"
+        expect(Money.euro(100).format(decimal_mark: true)).to eq "€1,00"
+        expect(Money.us_dollar(100).format(decimal_mark: true, no_cents: true)).to eq "$1"
+        expect(Money.us_dollar(100).format(decimal_mark: true, html_wrap: true)).to eq(
+          "<span class=\"money-currency-symbol\">$</span>" \
+          "<span class=\"money-whole\">1</span>" \
+          "<span class=\"money-decimal-mark\">.</span>" \
+          "<span class=\"money-decimal\">00</span>",
+        )
+        expect(Money::Formatter.new(Money.euro(100), decimal_mark: true).decimal_mark).to eq ","
+      end
+
+      it "falls back to '.' when decimal_mark is true and locale_backend is nil", :locale_backend_nil do
+        expect(Money.euro(100).format(decimal_mark: true)).to eq "€1.00"
+      end
+
+      context "with i18n locale_backend", :locale_backend_i18n do
+        before do
+          I18n.locale = :de
+          I18n.backend.store_translations(
+            :de,
+            number: { currency: { format: { separator: "," } } },
+          )
+        end
+
+        it "uses the i18n separator when decimal_mark is true" do
+          expect(Money.us_dollar(100).format(decimal_mark: true)).to eq "$1,00"
+        end
+      end
+
       it "defaults to '.' if currency isn't recognized" do
         expect(Money.new(100, "ZWD").format).to eq "$1.00"
       end
@@ -395,6 +426,11 @@ RSpec.describe "Money formatting" do
     describe ":separator option" do
       specify "(separator: a separator string) works as documented" do
         expect(Money.us_dollar(100).format(separator: ",")).to eq "$1,00"
+      end
+
+      specify "(separator: true) works as documented" do
+        expect(Money.us_dollar(100).format(separator: true)).to eq "$1.00"
+        expect(Money.euro(100).format(separator: true)).to eq "€1,00"
       end
     end
 

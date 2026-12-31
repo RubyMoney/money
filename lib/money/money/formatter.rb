@@ -210,7 +210,11 @@ class Money
     end
 
     def decimal_mark
-      lookup :decimal_mark
+      val = lookup :decimal_mark
+
+      return val unless val == true
+
+      lookup_default :decimal_mark
     end
 
     alias delimiter thousands_separator
