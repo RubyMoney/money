@@ -562,6 +562,13 @@ RSpec.describe "Money formatting" do
         end
       end
 
+      it "signs the rounded amount" do
+        expect(Money.new(BigDecimal("-0.4"), "USD").format(rounded_infinite_precision: true)).to eq "$0.00"
+        expect(Money.new(BigDecimal("-0.6"), "USD").format(rounded_infinite_precision: true)).to eq "$-0.01"
+        expect(Money.new(BigDecimal("0.4"), "USD").format(rounded_infinite_precision: true, sign_positive: true)).to eq "$0.00"
+        expect(Money.new(BigDecimal("-0.4"), "USD").format(rounded_infinite_precision: true, display_free: true)).to eq "free"
+      end
+
       it "does not round fractional when set to false" do
         expect(Money.new(BigDecimal("12.1"), "USD").format(rounded_infinite_precision: false)).to eq "$0.121"
         expect(Money.new(BigDecimal("12.5"), "USD").format(rounded_infinite_precision: false)).to eq "$0.125"
