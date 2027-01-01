@@ -188,9 +188,10 @@ class Money
     #
     # @see Money.default_formatting_rules Money.default_formatting_rules for more information.
     def initialize(money, *rules)
-      @money = money
       @currency = money.currency
       @rules = FormattingRules.new(@currency, *rules)
+      # Format the rounded amount throughout, so that its sign is shown too
+      @money = @rules[:rounded_infinite_precision] ? money.round : money
     end
 
     def to_s
@@ -305,9 +306,7 @@ class Money
     end
 
     def extract_whole_and_decimal_parts
-      # Round the infinite precision part if needed
-      rounded = rules[:rounded_infinite_precision] ? money.round : money
-      fractional = rounded.fractional.abs
+      fractional = money.fractional.abs
 
       # Translate subunits into units
       fractional_units = BigDecimal(fractional) / currency.subunit_to_unit
